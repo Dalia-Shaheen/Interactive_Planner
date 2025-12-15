@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fin Clarity | Enterprise Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <i class="fa-solid fa-chart-pie"></i>
+            <span>Fin Clarity</span>
+        </div>
+        <div class="nav-item active" data-target="dashboard-section">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>لوحة التحكم</span>
+        </div>
+        <div class="nav-item" data-target="goals-section">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>الأهداف المالية</span>
+        </div>
+        <div class="nav-item" data-target="reports-section">
+            <i class="fa-solid fa-file-invoice-dollar"></i>
+            <span>التقارير</span>
+        </div>
+        <div class="nav-item" style="margin-top: auto;" data-target="settings-section">
+            <i class="fa-solid fa-gear"></i>
+            <span>الإعدادات</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        
+        <section id="dashboard-section" class="view-section active">
+            <div class="header-bar">
+                <div class="page-title">
+                    <h2>نظرة عامة على الثروة</h2>
+                    <p>تحليل "ماذا لو" التفاعلي (يتم الحفظ تلقائياً).</p>
+                </div>
+                <button class="btn-export" id="btn-print-dashboard">
+                    <i class="fa-solid fa-download"></i> تصدير PDF
+                </button>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="icon-box icon-blue"><i class="fa-solid fa-wallet"></i></div>
+                    <div class="stat-info">
+                        <h4>صافي الادخار الشهري</h4>
+                        <p id="kpi-savings">0</p>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="icon-box icon-purple"><i class="fa-solid fa-piggy-bank"></i></div>
+                    <div class="stat-info">
+                        <h4>إجمالي المستثمر</h4>
+                        <p id="kpi-invested">0</p>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <div class="icon-box icon-green"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    <div class="stat-info">
+                        <h4>القيمة المستقبلية</h4>
+                        <p id="kpi-total">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card no-print">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-sliders"></i> المتغيرات المالية</h3>
+                    </div>
+                    <div class="control-group">
+                        <div class="label-row"><label>الدخل الشهري</label><span class="value-badge" id="val-income">0</span></div>
+                        <input type="range" id="income" min="1000" max="50000" step="100" value="5000">
+                    </div>
+                    <div class="control-group">
+                        <div class="label-row"><label>المصاريف الشهرية</label><span class="value-badge" id="val-expenses">0</span></div>
+                        <input type="range" id="expenses" min="500" max="40000" step="100" value="3000">
+                    </div>
+                    <div class="control-group">
+                        <div class="label-row"><label>الاستثمار الأولي</label><span class="value-badge" id="val-initial">0</span></div>
+                        <input type="range" id="initial" min="0" max="100000" step="500" value="10000">
+                    </div>
+                    <div class="control-group">
+                        <div class="label-row"><label>العائد السنوي</label><span class="value-badge" id="val-rate">0%</span></div>
+                        <input type="range" id="rate" min="1" max="20" step="0.5" value="8">
+                    </div>
+                    <div class="control-group">
+                        <div class="label-row"><label>المدة (سنوات)</label><span class="value-badge" id="val-years">0</span></div>
+                        <input type="range" id="years" min="1" max="40" step="1" value="15">
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-chart-line"></i> توقعات النمو</h3>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="goals-section" class="view-section">
+            <div class="header-bar">
+                <div class="page-title">
+                    <h2>الأهداف المالية</h2>
+                    <p>قائمة أهدافك وخططك المستقبلية.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <input type="text" id="new-goal-text" placeholder="مثال: شراء منزل جديد..." style="flex: 1; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px;">
+                    <button class="btn-export" id="btn-add-goal">إضافة</button>
+                </div>
+                
+                <ul id="goals-list" style="list-style: none; padding: 0;">
+                    </ul>
+
+                <div id="empty-goals-msg" style="text-align: center; padding: 40px; color: #94a3b8;">
+                    <i class="fa-solid fa-bullseye" style="font-size: 2.5rem; margin-bottom: 10px;"></i>
+                    <p>لم تقم بإضافة أهداف بعد</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="reports-section" class="view-section">
+            <div class="header-bar">
+                <div class="page-title">
+                    <h2>التقارير</h2>
+                    <p>تصدير البيانات والتحليلات.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="report-item" style="padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-regular fa-file-pdf" style="color: #ef4444; font-size: 1.5rem;"></i>
+                        <div>
+                            <strong style="display: block;">تقرير الوضع المالي الحالي</strong>
+                            <span style="font-size: 0.8rem; color: #666;">يشمل الدخل، المصاريف، وتوقعات النمو</span>
+                        </div>
+                    </div>
+                    <button class="btn-export" onclick="window.print()">طباعة / تحميل</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="settings-section" class="view-section">
+            <div class="header-bar">
+                <div class="page-title">
+                    <h2>إعدادات النظام</h2>
+                    <p>تخصيص العملة وتفضيلات العرض.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div style="max-width: 400px;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: bold;">عملة العرض</label>
+                    <select id="currency-selector" style="width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 20px; background: #f8fafc;">
+                        <option value="USD">الدولار الأمريكي ($ USD)</option>
+                        <option value="EGP">الجنيه المصري (EGP ج.م)</option>
+                        <option value="SAR">الريال السعودي (SAR ر.س)</option>
+                    </select>
+                    <button class="btn-export" id="btn-save-settings" style="width: 100%;">حفظ وتطبيق التغييرات</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
